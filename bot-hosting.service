@@ -1,0 +1,14 @@
+# Docker ছাড়া চালাতে: /etc/systemd/system/bot-hosting.service
+[Unit]
+Description=Telegram Bot Hosting
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/hosting_bot
+EnvironmentFile=/opt/hosting_bot/.env
+ExecStart=/usr/bin/python3 /opt/hosting_bot/bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

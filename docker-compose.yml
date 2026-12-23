@@ -1,0 +1,10 @@
+services:
+  hosting-bot:
+    build: .
+    container_name: bot-hosting
+    restart: unless-stopped     # সার্ভার রিবুট বা ক্র্যাশ হলেও আবার চালু হবে
+    env_file: .env
+    volumes:
+      - ./data:/data            # বট ফাইল ও ডাটাবেস এখানে সেভ থাকবে
+    mem_limit: 1g               # সব হোস্ট করা বট মিলে সর্বোচ্চ RAM
+    cpus: 1.0
