@@ -29,6 +29,7 @@ threading.Thread(
     daemon=True,
 ).start()
 
+
 # ---- লাইব্রেরি না থাকলে নিজে ইনস্টল করে নেয় ----
 _LIBS = Path(__file__).parent / ".libs"
 sys.path.insert(0, str(_LIBS))
